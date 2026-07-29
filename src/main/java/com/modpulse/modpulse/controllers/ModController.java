@@ -5,10 +5,7 @@ import com.modpulse.modpulse.models.UniversalMod;
 import com.modpulse.modpulse.service.ModService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,14 +25,22 @@ public class ModController {
      * @param title to serach by
      * @return results
      */
+    @GetMapping("/{title}")
     public ResponseEntity<List<UniversalMod>> getModsByTitle(@PathVariable String title){
         List<UniversalMod> universalModList = modService.getUniversalModByTitle(title);
         return ResponseEntity.ok(universalModList);
     }
 
     @GetMapping
-    public ResponseEntity<List<UniversalMod>> getAllMods() {
-        List<UniversalMod> universalModsList = modService.getAllMods();
+    public ResponseEntity<List<UniversalMod>> searchMods(@RequestParam(required = false) String query,
+    @RequestParam(required = false) String game,
+                                                         @RequestParam(required = false) String source,
+    @RequestParam(defaultValue = "0") int page,
+    @RequestParam(defaultValue = "20") int size) {
+
+
+
+        List<UniversalMod> universalModsList = modService.searchMods(query, game, source, page, size);
         return ResponseEntity.ok(universalModsList);
     }
 
