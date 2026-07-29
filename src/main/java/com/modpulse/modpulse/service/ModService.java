@@ -22,4 +22,8 @@ public class ModService {
         return modRepository.findByName(title);
     }
 
+    public List<UniversalMod> searchMods(String query, String game, String source, int page, int size){
+        return modRepository.findByGame();
+    }
+
 }
