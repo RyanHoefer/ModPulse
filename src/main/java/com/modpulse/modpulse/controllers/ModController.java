@@ -33,15 +33,12 @@ public class ModController {
 
     @GetMapping
     public ResponseEntity<List<UniversalMod>> searchMods(@RequestParam(required = false) String query,
-    @RequestParam(required = false) String game,
-                                                         @RequestParam(required = false) String source,
-    @RequestParam(defaultValue = "0") int page,
-    @RequestParam(defaultValue = "20") int size) {
-
-
+        @RequestParam(required = false) String game, @RequestParam(required = false) String source,
+        @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
 
         List<UniversalMod> universalModsList = modService.searchMods(query, game, source, page, size);
         return ResponseEntity.ok(universalModsList);
+
     }
 
 
