@@ -16,6 +16,16 @@ import java.util.function.Function;
 @Repository
 public interface ModRepository extends MongoRepository<UniversalMod, String> {
 
-    List<UniversalMod> findByName(String Name);
+    List<UniversalMod> findByName(String name);
+
+    List<UniversalMod> findByNameAndGame(String name, String game);
+
+    List<UniversalMod> findByGameOrderByScoreDesc(String game);
+
+    List<UniversalMod> findByGameOrderByDownloaadsDesc(String game);
+
+    Page<UniversalMod> findByNameContainingIgnoreCase(String name, Pageable pageable);
+    Page<UniversalMod> findByNameContainingIgnoreCaseAndGameContainingIgnoreCaseAndSourceApi(String name, String game, String SourceApi);
+
 
 }
