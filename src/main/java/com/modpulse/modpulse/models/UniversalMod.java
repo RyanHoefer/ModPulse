@@ -3,6 +3,7 @@ package com.modpulse.modpulse.models;
 import lombok.Data;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @Data
@@ -19,9 +20,9 @@ public class UniversalMod {
     private int downloads;
     private int follows;
     private String slug;
-    private String date_modified;
+    private OffsetDateTime date_modified;
     private String author;
-    private String date_created;
+    private OffsetDateTime date_created;
     private List<String> categories;
     private String project_type;
     private String license;

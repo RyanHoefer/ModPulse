@@ -24,8 +24,10 @@ public interface ModRepository extends MongoRepository<UniversalMod, String> {
 
     List<UniversalMod> findByGameOrderByDownloaadsDesc(String game);
 
+    Optional<UniversalMod> findByIdAndSourceApi(String externallId, String sourceApi);
+
     Page<UniversalMod> findByNameContainingIgnoreCase(String name, Pageable pageable);
-    Page<UniversalMod> findByNameContainingIgnoreCaseAndGameContainingIgnoreCaseAndSourceApi(String name, String game, String SourceApi);
+    Page<UniversalMod> findByNameContainingIgnoreCaseAndGameContainingIgnoreCaseAndSourceApi(String name, String game, String sourceApi);
 
 
 }
