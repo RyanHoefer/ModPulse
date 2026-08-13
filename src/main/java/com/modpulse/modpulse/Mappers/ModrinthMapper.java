@@ -5,6 +5,8 @@ import com.modpulse.modpulse.models.UniversalMod;
 import org.springframework.data.mongodb.core.aggregation.ArithmeticOperators;
 import org.springframework.stereotype.Component;
 
+import java.time.OffsetDateTime;
+
 @Component
 public class ModrinthMapper {
     public UniversalMod toUniversalMod(ModrinthMod modrinthMod){
@@ -16,9 +18,9 @@ public class ModrinthMapper {
         universalMod.setDownloads(modrinthMod.getDownloads());
         universalMod.setFollows(modrinthMod.getFollows());
         universalMod.setSlug(modrinthMod.getSlug());
-        universalMod.setDate_modified(modrinthMod.getDate_modified());
+        universalMod.setDate_modified(OffsetDateTime.parse(modrinthMod.getDate_modified()));
         universalMod.setAuthor(modrinthMod.getAuthor());
-        universalMod.setDate_created(modrinthMod.getDate_created());
+        universalMod.setDate_created(OffsetDateTime.parse(modrinthMod.getDate_created()));
         universalMod.setCategories(modrinthMod.getCategories());
         universalMod.setProject_type(modrinthMod.getProject_type());
         universalMod.setLicense(modrinthMod.getLicense());
