@@ -4,7 +4,9 @@ import com.modpulse.modpulse.models.UniversalMod;
 
 import java.time.OffsetDateTime;
 import java.time.temporal.ChronoUnit;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ScoringService {
 
     private static final double RECENCY_HALF_LIFE_DAYS = 180.0;

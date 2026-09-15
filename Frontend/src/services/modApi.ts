@@ -1,6 +1,6 @@
 import type { Mod } from '../types/mod'
 
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').replace(/\/$/, '')
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8080' : '')).replace(/\/$/, '')
 
 export async function searchMods(query: string): Promise<Mod[]> {
   const params = new URLSearchParams({

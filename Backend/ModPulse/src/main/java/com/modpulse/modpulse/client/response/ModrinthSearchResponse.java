@@ -9,6 +9,6 @@ import java.util.List;
 public class ModrinthSearchResponse {
     private List<ModrinthMod> hits;
     private int total_hits;
-    private int offest;
+    private int offset;
     private int limit;
 }

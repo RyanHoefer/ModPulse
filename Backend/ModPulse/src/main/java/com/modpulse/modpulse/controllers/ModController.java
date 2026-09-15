@@ -25,7 +25,7 @@ public class ModController {
      * @param title to serach by
      * @return results
      */
-    @GetMapping("/{title}")
+    @GetMapping("/title/{title}")
     public ResponseEntity<List<UniversalMod>> getModsByTitle(@PathVariable String title){
         List<UniversalMod> universalModList = modService.getUniversalModByTitle(title);
         return ResponseEntity.ok(universalModList);
@@ -33,10 +33,10 @@ public class ModController {
 
     @GetMapping
     public ResponseEntity<List<UniversalMod>> searchMods(@RequestParam(required = false) String query,
-        @RequestParam(required = false) String game, @RequestParam(required = false) String source,
+        @RequestParam(required = false) String source,
         @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
 
-        List<UniversalMod> universalModsList = modService.searchMods(query, game, source, page, size);
+        List<UniversalMod> universalModsList = modService.searchMods(query, source, page, size);
         return ResponseEntity.ok(universalModsList);
 
     }
